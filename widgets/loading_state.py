@@ -17,7 +17,7 @@ from config.settings import MASCOT_DIR
 
 DEFAULT_LOADING_MESSAGE = "Loading... Please Wait"
 MASCOT_IMAGE_PATH = MASCOT_DIR / "bow.png"
-MASCOT_DISPLAY_SIZE = 96
+MASCOT_DISPLAY_SIZE = 140
 
 
 class LoadingState(QWidget):
@@ -36,6 +36,8 @@ class LoadingState(QWidget):
         self.message_label.setWordWrap(True)
 
         layout = QVBoxLayout()
+        layout.setContentsMargins(32, 32, 32, 32)
+        layout.setSpacing(16)
         layout.addStretch()
         layout.addWidget(self.mascot_label)
         layout.addWidget(self.message_label)

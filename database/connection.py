@@ -80,6 +80,21 @@ def _seed_categories_if_empty(connection: sqlite3.Connection) -> None:
     connection.commit()
 
 
+def _migrate_pants_to_bottoms(connection: sqlite3.Connection) -> None:
+    """
+    One-time migration: rename the 'Pants' category to 'Bottoms' in any
+    existing database. Idempotent — no-op if already renamed.
+    The slug is also updated (pants -> bottoms) for consistency.
+    Clothing items referencing this category by id are unaffected —
+    foreign keys reference id, not slug or display_name.
+    """
+    connection.execute(
+        "UPDATE categories SET display_name = 'Bottoms', slug = 'bottoms' "
+        "WHERE slug = 'pants' AND display_name = 'Pants';"
+    )
+    connection.commit()
+
+
 def bootstrap_database(db_path: Path | None = None) -> None:
     """
     Ensure the database file exists, the schema is applied, and the fixed
@@ -94,5 +109,6 @@ def bootstrap_database(db_path: Path | None = None) -> None:
     try:
         _apply_initial_migration(connection)
         _seed_categories_if_empty(connection)
+        _migrate_pants_to_bottoms(connection)
     finally:
         connection.close()

@@ -38,7 +38,7 @@ MASCOT_DIR: Path = ASSETS_DIR / "mascot"
 # These values are a reasonable default (iPhone-ish portrait ratio) chosen
 # for Milestone 1 and are not an architectural decision — revisit freely
 # if a specific size is later prescribed.
-WINDOW_WIDTH: int = 390
-WINDOW_HEIGHT: int = 844
+WINDOW_WIDTH: int = 460
+WINDOW_HEIGHT: int = 920
 
-APP_NAME: str = "WardrobeOS"
+APP_NAME: str = "My Wardrobe"

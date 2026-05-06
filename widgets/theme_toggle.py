@@ -17,6 +17,8 @@ from __future__ import annotations
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QPushButton
 
+from utils.icon_utils import ICON_SIZE_DEFAULT, apply_icon
+
 
 class ThemeToggle(QPushButton):
     """A checkable button that toggles between 'light' and 'dark' theme_mode."""
@@ -37,7 +39,12 @@ class ThemeToggle(QPushButton):
         self.theme_changed.emit(self._theme_mode)
 
     def _update_label(self) -> None:
-        self.setText("Switch to Light" if self._theme_mode == "dark" else "Switch to Dark")
+        if self._theme_mode == "dark":
+            self.setText("Light Mode")
+            apply_icon(self, "sun", ICON_SIZE_DEFAULT)
+        else:
+            self.setText("Dark Mode")
+            apply_icon(self, "moon", ICON_SIZE_DEFAULT)
 
     def set_theme_mode(self, theme_mode: str) -> None:
         """Programmatically set the toggle's state without emitting a signal."""

@@ -2,10 +2,7 @@
 Dark theme stylesheet builder.
 
 Generates QSS text purely from theme/palette.py tokens — no hardcoded hex
-values live here. Mirrors light_theme.py's structure exactly so the two
-themes only ever differ in which palette they pull from, per architecture
-Section 8: "Both themes share the same component shapes, spacing, and
-identity — only color tokens swap."
+values live here. Mirrors the light theme structure exactly.
 """
 
 from __future__ import annotations
@@ -30,6 +27,27 @@ QMainWindow {{
     background-color: {p.background};
 }}
 
+QScrollArea, QScrollArea > QWidget > QWidget {{
+    background-color: {p.background};
+    border: none;
+}}
+
+QScrollBar:vertical {{
+    background: {p.background};
+    width: 6px;
+    border-radius: 3px;
+}}
+
+QScrollBar::handle:vertical {{
+    background: {p.selection_pink};
+    border-radius: 3px;
+    min-height: 24px;
+}}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {{
+    height: 0px;
+}}
+
 QLabel {{
     color: {p.primary_text};
     background-color: transparent;
@@ -41,12 +59,16 @@ QLabel[role="secondary"] {{
 
 QLabel[role="title"] {{
     font-size: {TYPE_SCALE.title}pt;
-    font-weight: 600;
+    font-weight: 700;
 }}
 
 QLabel[role="heading"] {{
     font-size: {TYPE_SCALE.heading}pt;
     font-weight: 600;
+}}
+
+QLabel[role="body"] {{
+    font-size: {TYPE_SCALE.body}pt;
 }}
 
 QLabel[role="caption"] {{
@@ -57,10 +79,12 @@ QLabel[role="caption"] {{
 QPushButton {{
     background-color: {p.primary_pink};
     color: {p.primary_text};
-    border: 1px solid {p.borders};
-    border-radius: 8px;
-    padding: 6px 14px;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
     font-size: {TYPE_SCALE.body}pt;
+    font-weight: 600;
+    min-height: 40px;
 }}
 
 QPushButton:hover {{
@@ -72,9 +96,155 @@ QPushButton:pressed {{
     background-color: {p.selection_pink};
 }}
 
+QPushButton:disabled {{
+    background-color: {p.secondary_background};
+    color: {p.secondary_text};
+}}
+
+QPushButton[role="nav-button"] {{
+    background-color: transparent;
+    color: {p.accent_pink};
+    border: none;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: {TYPE_SCALE.body}pt;
+    font-weight: 600;
+    min-height: 36px;
+}}
+
+QPushButton[role="nav-button"]:hover {{
+    background-color: {p.borders};
+    color: {p.primary_text};
+}}
+
+QPushButton[role="nav-button"]:pressed {{
+    background-color: {p.primary_pink};
+    color: {p.primary_text};
+}}
+
+QPushButton[role="destructive"] {{
+    background-color: transparent;
+    color: #E74C3C;
+    border: 2px solid #E74C3C;
+    border-radius: 10px;
+    padding: 10px 20px;
+    min-height: 40px;
+    font-weight: 600;
+}}
+
+QPushButton[role="destructive"]:hover {{
+    background-color: #E74C3C;
+    color: {p.primary_text};
+}}
+
+QPushButton[role="secondary"] {{
+    background-color: transparent;
+    color: {p.accent_pink};
+    border: 2px solid {p.accent_pink};
+    border-radius: 10px;
+    padding: 10px 20px;
+    min-height: 40px;
+    font-weight: 600;
+}}
+
+QPushButton[role="secondary"]:hover {{
+    background-color: {p.borders};
+}}
+
 QFrame[role="card"] {{
     background-color: {p.card_background};
-    border: 1px solid {p.borders};
-    border-radius: 12px;
+    border: 1.5px solid {p.borders};
+    border-radius: 14px;
+}}
+
+QWidget[role="nav-bar"] {{
+    background-color: {p.secondary_background};
+    border-bottom: 1.5px solid {p.borders};
+}}
+
+QPushButton[role="selection-circle"] {{
+    background-color: {p.background};
+    border: 2px solid {p.borders};
+}}
+
+QPushButton[role="selection-circle"]:checked {{
+    background-color: {p.selection_pink};
+    border: 2px solid {p.primary_pink};
+}}
+
+QPushButton[role="favorite-heart"] {{
+    background-color: transparent;
+    color: {p.secondary_text};
+    border: none;
+    padding: 2px;
+    font-size: {TYPE_SCALE.body_large}pt;
+}}
+
+QPushButton[role="favorite-heart"]:checked {{
+    background-color: transparent;
+    color: {p.primary_pink};
+}}
+
+QPushButton[role="icon-button"] {{
+    background-color: transparent;
+    border: none;
+    padding: 4px;
+    border-radius: 6px;
+    min-height: 28px;
+    min-width: 28px;
+}}
+
+QPushButton[role="icon-button"]:hover {{
+    background-color: {p.borders};
+}}
+
+QComboBox {{
+    background-color: {p.card_background};
+    color: {p.primary_text};
+    border: 1.5px solid {p.borders};
+    border-radius: 8px;
+    padding: 6px 12px;
+    min-height: 36px;
+    font-size: {TYPE_SCALE.body}pt;
+}}
+
+QComboBox::drop-down {{
+    border: none;
+    width: 24px;
+}}
+
+QComboBox QAbstractItemView {{
+    background-color: {p.card_background};
+    color: {p.primary_text};
+    border: 1.5px solid {p.borders};
+    border-radius: 8px;
+    selection-background-color: {p.selection_pink};
+}}
+
+QLineEdit {{
+    background-color: {p.card_background};
+    color: {p.primary_text};
+    border: 1.5px solid {p.borders};
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: {TYPE_SCALE.body}pt;
+    min-height: 36px;
+}}
+
+QLineEdit:focus {{
+    border: 2px solid {p.primary_pink};
+}}
+
+QDialog {{
+    background-color: {p.background};
+    border-radius: 14px;
+}}
+
+QDialogButtonBox QPushButton {{
+    min-width: 80px;
+}}
+
+QStackedWidget {{
+    background-color: {p.background};
 }}
 """.strip()

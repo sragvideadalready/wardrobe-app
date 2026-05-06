@@ -18,7 +18,7 @@ from PySide6.QtWidgets import QLabel, QVBoxLayout, QWidget
 from config.settings import MASCOT_DIR
 
 MASCOT_IMAGE_PATH = MASCOT_DIR / "bow.png"
-MASCOT_DISPLAY_SIZE = 96
+MASCOT_DISPLAY_SIZE = 140
 
 
 class EmptyState(QWidget):
@@ -37,6 +37,8 @@ class EmptyState(QWidget):
         self.message_label.setWordWrap(True)
 
         layout = QVBoxLayout()
+        layout.setContentsMargins(32, 32, 32, 32)
+        layout.setSpacing(16)
         layout.addStretch()
         layout.addWidget(self.mascot_label)
         layout.addWidget(self.message_label)

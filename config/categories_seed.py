@@ -36,7 +36,7 @@ _CATEGORY_NAMES: list[str] = [
     "Shirts",
     "Short Kurtis",
     "Long Kurtis",
-    "Pants",
+    "Bottoms",
     "Dresses",
     "Sweaters",
     "Footwear",

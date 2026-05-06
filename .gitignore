@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env/
+
+# Database (user data — never commit)
+wardrobe.db
+wardrobe.db-shm
+wardrobe.db-wal
+*.db
+
+# User clothing images (can be large, user-specific)
+assets/images/original/
+assets/images/processed/
+assets/images/thumbnails/
+
+# Backups (auto-generated)
+backups/
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Test artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log

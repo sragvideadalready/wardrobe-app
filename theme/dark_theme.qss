@@ -9,6 +9,27 @@ QMainWindow {
     background-color: #2A0D1F;
 }
 
+QScrollArea, QScrollArea > QWidget > QWidget {
+    background-color: #2A0D1F;
+    border: none;
+}
+
+QScrollBar:vertical {
+    background: #2A0D1F;
+    width: 6px;
+    border-radius: 3px;
+}
+
+QScrollBar::handle:vertical {
+    background: #FF5C9A;
+    border-radius: 3px;
+    min-height: 24px;
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+
 QLabel {
     color: #FFF2F5;
     background-color: transparent;
@@ -20,12 +41,16 @@ QLabel[role="secondary"] {
 
 QLabel[role="title"] {
     font-size: 24pt;
-    font-weight: 600;
+    font-weight: 700;
 }
 
 QLabel[role="heading"] {
     font-size: 20pt;
     font-weight: 600;
+}
+
+QLabel[role="body"] {
+    font-size: 14pt;
 }
 
 QLabel[role="caption"] {
@@ -36,10 +61,12 @@ QLabel[role="caption"] {
 QPushButton {
     background-color: #F37199;
     color: #FFF2F5;
-    border: 1px solid #6A3155;
-    border-radius: 8px;
-    padding: 6px 14px;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
     font-size: 14pt;
+    font-weight: 600;
+    min-height: 40px;
 }
 
 QPushButton:hover {
@@ -51,8 +78,154 @@ QPushButton:pressed {
     background-color: #FF5C9A;
 }
 
+QPushButton:disabled {
+    background-color: #3B1630;
+    color: #E8C8D6;
+}
+
+QPushButton[role="nav-button"] {
+    background-color: transparent;
+    color: #FF8FB8;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 14pt;
+    font-weight: 600;
+    min-height: 36px;
+}
+
+QPushButton[role="nav-button"]:hover {
+    background-color: #6A3155;
+    color: #FFF2F5;
+}
+
+QPushButton[role="nav-button"]:pressed {
+    background-color: #F37199;
+    color: #FFF2F5;
+}
+
+QPushButton[role="destructive"] {
+    background-color: transparent;
+    color: #E74C3C;
+    border: 2px solid #E74C3C;
+    border-radius: 10px;
+    padding: 10px 20px;
+    min-height: 40px;
+    font-weight: 600;
+}
+
+QPushButton[role="destructive"]:hover {
+    background-color: #E74C3C;
+    color: #FFF2F5;
+}
+
+QPushButton[role="secondary"] {
+    background-color: transparent;
+    color: #FF8FB8;
+    border: 2px solid #FF8FB8;
+    border-radius: 10px;
+    padding: 10px 20px;
+    min-height: 40px;
+    font-weight: 600;
+}
+
+QPushButton[role="secondary"]:hover {
+    background-color: #6A3155;
+}
+
 QFrame[role="card"] {
     background-color: #4A1F3D;
-    border: 1px solid #6A3155;
-    border-radius: 12px;
+    border: 1.5px solid #6A3155;
+    border-radius: 14px;
+}
+
+QWidget[role="nav-bar"] {
+    background-color: #3B1630;
+    border-bottom: 1.5px solid #6A3155;
+}
+
+QPushButton[role="selection-circle"] {
+    background-color: #2A0D1F;
+    border: 2px solid #6A3155;
+}
+
+QPushButton[role="selection-circle"]:checked {
+    background-color: #FF5C9A;
+    border: 2px solid #F37199;
+}
+
+QPushButton[role="favorite-heart"] {
+    background-color: transparent;
+    color: #E8C8D6;
+    border: none;
+    padding: 2px;
+    font-size: 16pt;
+}
+
+QPushButton[role="favorite-heart"]:checked {
+    background-color: transparent;
+    color: #F37199;
+}
+
+QPushButton[role="icon-button"] {
+    background-color: transparent;
+    border: none;
+    padding: 4px;
+    border-radius: 6px;
+    min-height: 28px;
+    min-width: 28px;
+}
+
+QPushButton[role="icon-button"]:hover {
+    background-color: #6A3155;
+}
+
+QComboBox {
+    background-color: #4A1F3D;
+    color: #FFF2F5;
+    border: 1.5px solid #6A3155;
+    border-radius: 8px;
+    padding: 6px 12px;
+    min-height: 36px;
+    font-size: 14pt;
+}
+
+QComboBox::drop-down {
+    border: none;
+    width: 24px;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #4A1F3D;
+    color: #FFF2F5;
+    border: 1.5px solid #6A3155;
+    border-radius: 8px;
+    selection-background-color: #FF5C9A;
+}
+
+QLineEdit {
+    background-color: #4A1F3D;
+    color: #FFF2F5;
+    border: 1.5px solid #6A3155;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 14pt;
+    min-height: 36px;
+}
+
+QLineEdit:focus {
+    border: 2px solid #F37199;
+}
+
+QDialog {
+    background-color: #2A0D1F;
+    border-radius: 14px;
+}
+
+QDialogButtonBox QPushButton {
+    min-width: 80px;
+}
+
+QStackedWidget {
+    background-color: #2A0D1F;
 }
