@@ -1,0 +1,58 @@
+QWidget {
+    background-color: #FCF5EE;
+    color: #2A0D1F;
+    font-family: "sans-serif";
+    font-size: 14pt;
+}
+
+QMainWindow {
+    background-color: #FCF5EE;
+}
+
+QLabel {
+    color: #2A0D1F;
+    background-color: transparent;
+}
+
+QLabel[role="secondary"] {
+    color: #6A3155;
+}
+
+QLabel[role="title"] {
+    font-size: 24pt;
+    font-weight: 600;
+}
+
+QLabel[role="heading"] {
+    font-size: 20pt;
+    font-weight: 600;
+}
+
+QLabel[role="caption"] {
+    font-size: 12pt;
+    color: #6A3155;
+}
+
+QPushButton {
+    background-color: #EE6983;
+    color: #2A0D1F;
+    border: 1px solid #F37199;
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 14pt;
+}
+
+QPushButton:hover {
+    background-color: #F37199;
+}
+
+QPushButton:checked,
+QPushButton:pressed {
+    background-color: #FFC4C4;
+}
+
+QFrame[role="card"] {
+    background-color: #FFF5F8;
+    border: 1px solid #F37199;
+    border-radius: 12px;
+}
