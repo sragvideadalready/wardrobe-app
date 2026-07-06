@@ -36,7 +36,7 @@ The application stores all wardrobe information locally using SQLite and perform
 
 # Home
 
-![Home](README_assets/home.gif)
+![Home](https://raw.githubusercontent.com/sragvideadalready/wardrobe-app/main/README_assets/home.gif)
 
 The home screen provides quick access to every major feature of the application.
 
