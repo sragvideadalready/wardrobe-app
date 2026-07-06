@@ -126,7 +126,9 @@ Wear counts are updated automatically and editing an outfit correctly adjusts hi
 
 # Outfit Builder
 
-![Outfit Builder](README_assets/outfit_builder.gif)
+![Manual Outfit Builder](README_assets/outfit_builder.gif)
+
+![Automated Outfit Builder](README_assets/outfit_builder2.gif)
 
 Create outfits using transparent clothing images.
 
